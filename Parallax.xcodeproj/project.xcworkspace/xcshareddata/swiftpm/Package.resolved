@@ -1,0 +1,33 @@
+{
+  "originHash" : "c7e412a6d16eb3f1a945e40285c0e11b4339828e7fc2b1666ccca33634dd2806",
+  "pins" : [
+    {
+      "identity" : "netrekprotocol",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/silentspice/NetrekProtocol.git",
+      "state" : {
+        "revision" : "ed0b4fbe30a8bd5ab22315f4da80f8366908b65b",
+        "version" : "0.4.2"
+      }
+    },
+    {
+      "identity" : "swift-crypto",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/apple/swift-crypto",
+      "state" : {
+        "revision" : "ddb07e896a2a8af79512543b1c7eb9797f8898a5",
+        "version" : "1.1.7"
+      }
+    },
+    {
+      "identity" : "swift-log",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/apple/swift-log.git",
+      "state" : {
+        "revision" : "c9c6bb9d275ec0d95c3ad16391f3f045dc623104",
+        "version" : "1.16.2"
+      }
+    }
+  ],
+  "version" : 3
+}

@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>$(DEVELOPMENT_LANGUAGE)</string>
+	<key>CFBundleDisplayName</key>
+	<string>$(PARALLAX_DISPLAY_NAME)</string>
+	<key>CFBundleExecutable</key>
+	<string>$(EXECUTABLE_NAME)</string>
+	<key>CFBundleIconFile</key>
+	<string></string>
+	<key>CFBundleIdentifier</key>
+	<string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
+	<key>GameCenterIDPrefix</key>
+	<string>$(PARALLAX_GAME_CENTER_PREFIX)</string>
+	<key>KeychainService</key>
+	<string>$(PARALLAX_KEYCHAIN_SERVICE)</string>
+	<key>ChatReportAddress</key>
+	<string>$(PARALLAX_CHAT_REPORT_ADDRESS)</string>
+	<key>StudioName</key>
+	<string>$(PARALLAX_STUDIO_NAME)</string>
+	<key>UnlockProductID</key>
+	<string>$(PARALLAX_UNLOCK_PRODUCT_ID)</string>
+	<key>SupportEmail</key>
+	<string>$(PARALLAX_SUPPORT_EMAIL)</string>
+	<key>WebsiteAddress</key>
+	<string>$(PARALLAX_WEBSITE)</string>
+	<key>PrivacyPageAddress</key>
+	<string>$(PARALLAX_PRIVACY_PAGE)</string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundleName</key>
+	<string>$(PRODUCT_NAME)</string>
+	<key>CFBundlePackageType</key>
+	<string>$(PRODUCT_BUNDLE_PACKAGE_TYPE)</string>
+	<key>CFBundleShortVersionString</key>
+	<string>$(MARKETING_VERSION)</string>
+	<key>CFBundleVersion</key>
+	<string>$(CURRENT_PROJECT_VERSION)</string>
+	<key>ITSAppUsesNonExemptEncryption</key>
+	<false/>
+	<key>LSApplicationCategoryType</key>
+	<string>public.app-category.simulation-games</string>
+	<key>LSMinimumSystemVersion</key>
+	<string>$(MACOSX_DEPLOYMENT_TARGET)</string>
+	<key>NSAppTransportSecurity</key>
+	<dict>
+		<key>NSAllowsArbitraryLoads</key>
+		<true/>
+	</dict>
+	<key>NSBonjourServices</key>
+	<array>
+		<string>_netrek._tcp</string>
+	</array>
+	<key>NSLocalNetworkUsageDescription</key>
+	<string>Parallax looks for Netrek games running on your local network so you can join them.</string>
+	<key>NSHumanReadableCopyright</key>
+	<string>$(PARALLAX_COPYRIGHT)</string>
+	<key>NSPrincipalClass</key>
+	<string>NSApplication</string>
+	<key>NSSupportsAutomaticTermination</key>
+	<true/>
+	<key>NSSupportsSuddenTermination</key>
+	<true/>
+</dict>
+</plist>

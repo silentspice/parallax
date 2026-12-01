@@ -1,0 +1,5 @@
+// Intentionally empty: the open-source stub has no studio identity, so Config/Shared.xcconfig keeps
+// its placeholders (SSS-400). The file has to exist. Config/Shared.xcconfig ends with an optional
+// include of ../../ParallaxMissions/Config/Studio.xcconfig, which Xcode also tries from the project
+// folder; a stub checkout two folders below a real ParallaxMissions would otherwise find that one.
+// With this file here, the include finds the stub's own file first.

@@ -1,0 +1,24 @@
+.claude/
+
+# Xcode user-specific files
+xcuserdata/
+*.xcuserstate
+*.xcscheme
+!*.xcscheme
+
+# Shared schemes should be in xcshareddata, not xcuserdata
+!*.xcworkspace/xcshareddata/xcschemes/*.xcscheme
+
+# Build artifacts
+build/
+
+# Python bytecode (scripts/testflight)
+__pycache__/
+*.pyc
+
+# Finder
+.DS_Store
+
+# SwiftPM build output and state, in the local packages and anywhere else
+.build/
+.swiftpm/

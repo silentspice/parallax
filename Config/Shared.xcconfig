@@ -1,0 +1,49 @@
+// Shared build settings for Parallax
+// Update version numbers here — they apply to all targets automatically.
+
+MARKETING_VERSION = 1.0
+CURRENT_PROJECT_VERSION = 22
+SWIFT_VERSION = 5.0
+
+// Identity. These are neutral placeholders, so a clone of this repo builds
+// as an unsigned open-source client with no Game Center and no report
+// address. The studio's real values live in the private package, in
+// ../ParallaxMissions/Config/Studio.xcconfig, which the include at the end
+// of this file reads when it exists and which replaces everything below it.
+PARALLAX_BUNDLE_ID = org.example.netrek-client
+PARALLAX_DISPLAY_NAME = Netrek Client
+PARALLAX_TEAM_ID =
+PARALLAX_ASC_APP_ID =
+PARALLAX_GAME_CENTER_PREFIX =
+PARALLAX_KEYCHAIN_SERVICE = $(PARALLAX_BUNDLE_ID).netrek-name
+PARALLAX_CHAT_REPORT_ADDRESS =
+// The studio's name, for the chat report's footer, and the Mac About box's line (SSS-401). The open build names
+// no studio.
+PARALLAX_STUDIO_NAME =
+PARALLAX_COPYRIGHT = An open-source Netrek client. See Credits for its authors and licences.
+// The studio's contact, shown in Credits and Settings. Web addresses are
+// written without https:// because xcconfig reads // as a comment. Empty means none shown.
+PARALLAX_SUPPORT_EMAIL =
+PARALLAX_WEBSITE =
+PARALLAX_PRIVACY_PAGE =
+PARALLAX_UNLOCK_PRODUCT_ID = $(PARALLAX_BUNDLE_ID).advanced
+
+// Studio art. The app icon and the other studio art (badges, launch mark) are in the private
+// package, in ../ParallaxMissions/Assets, where the stub has neutral placeholders. The Apple TV
+// icon set is named here so an archive can tell which one it carries.
+PARALLAX_TVOS_APPICON_NAME = Placeholder Icon
+
+// Entitlements (paths from the project folder). The studio's files add Game
+// Center and the iCloud key-value store, which need the studio's team.
+PARALLAX_ENTITLEMENTS_MAC = ParallaxMacOS/Parallax.entitlements
+PARALLAX_ENTITLEMENTS_IPAD = ParallaxiPad/ParallaxIPad.entitlements
+PARALLAX_ENTITLEMENTS_TVOS = ParallaxTVOS/ParallaxTVOS.entitlements
+
+// Signing. With no team the Mac app is signed ad hoc, to run on your own Mac.
+// The studio config sets Automatic and "Apple Development" with its team.
+PARALLAX_CODE_SIGN_STYLE = Manual
+PARALLAX_MAC_SIGN_IDENTITY = -
+
+DEVELOPMENT_TEAM = $(PARALLAX_TEAM_ID)
+
+#include? "../../ParallaxMissions/Config/Studio.xcconfig"

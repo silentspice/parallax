@@ -1,0 +1,83 @@
+# Public CI for silentspice/parallax (SSS-404): the open-source build, as anyone gets it from a fresh clone.
+# The stub layout: the engine core cloned beside the repo, and scripts/bootstrap.sh writing the open-source
+# stand-in for ParallaxMissions. Then the Mac build, the open tests and the export checks.
+#
+# It runs only on the public repo. The private repo, where this file also lives, skips every job, so its pull
+# requests spend no runner minutes and never try to build without the private package.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  macos:
+    name: Build and test (macOS)
+    if: github.repository == 'silentspice/parallax'
+    runs-on: macos-26
+    timeout-minutes: 60
+    steps:
+      - name: Check out Parallax
+        uses: actions/checkout@v4
+        with:
+          path: parallax
+
+      - name: Check out the engine core beside it
+        uses: actions/checkout@v4
+        with:
+          repository: silentspice/NetrekServerLib
+          path: NetrekServerLib
+
+      - name: Pick the newest stable Xcode
+        uses: maxim-lobanov/setup-xcode@v1
+        with:
+          xcode-version: latest-stable
+
+      - name: Show the tools
+        run: |
+          xcodebuild -version
+          python3 --version
+          git --version
+
+      - name: Bootstrap the open-source stub
+        working-directory: parallax
+        run: scripts/bootstrap.sh
+
+      - name: Export check (a published copy)
+        working-directory: parallax
+        run: python3 -B scripts/export/check_export.py --published
+
+      - name: Script tests
+        working-directory: parallax
+        run: |
+          python3 -B scripts/export/test_check_export.py
+          python3 -B scripts/export/test_publish.py
+          scripts/test_bootstrap.sh
+
+      - name: Build the Mac app
+        working-directory: parallax
+        run: >
+          xcodebuild build -scheme Parallax -destination 'platform=macOS'
+          -derivedDataPath "$RUNNER_TEMP/dd" -skipPackagePluginValidation
+
+      - name: Open tests (ParallaxCoreTests)
+        working-directory: parallax
+        run: >
+          xcodebuild test -scheme ParallaxCoreTests -destination 'platform=macOS'
+          -derivedDataPath "$RUNNER_TEMP/dd" -resultBundlePath "$RUNNER_TEMP/tests.xcresult"
+
+      - name: Keep the test results
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: tests.xcresult
+          path: ${{ runner.temp }}/tests.xcresult

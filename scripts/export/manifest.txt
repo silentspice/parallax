@@ -1,0 +1,121 @@
+# The export manifest (SSS-401): which of this repo's files go public.
+#
+#   export <glob>            the files go public
+#   keep <glob>              the files stay in this repo and are never exported
+#   allow <path> :: sha256:<hex>   on one line of that file, one closed term may appear: <hex> is the first 16 hex
+#                            digits of sha256(term, a newline, the line with spaces at its ends dropped). (The
+#                            plain form `allow <path> :: <term> :: <whole line>` works too, but names the term.)
+#                            Other terms on the line still count (say why above)
+#
+# `**` matches across folders, `*` and `?` within one name. Every file git tracks must match an export
+# or a keep rule, and not both, and every rule must match a file, so a new file forces a decision here.
+# scripts/export/check_export.py checks this list and scans every exported file, tests and docs included,
+# for the closed terms in ../ParallaxMissions/export/closed-terms.txt. Run it before an export and in
+# the studio's merge check.
+
+# The app
+export Shared/**
+export ParallaxMacOS/**
+export ParallaxiPad/**
+export ParallaxTVOS/**
+export Parallax.xcodeproj/project.pbxproj
+export Parallax.xcodeproj/xcshareddata/**
+export Parallax.xcodeproj/project.xcworkspace/contents.xcworkspacedata
+export Parallax.xcodeproj/project.xcworkspace/xcshareddata/IDEWorkspaceChecks.plist
+# The package pins stay private (SSS-402): they are resolved with the real ParallaxMissions, so they pin the
+# studio build's analytics package, which the open build does not have. Releases build from these pins
+# (upload.sh uses only the versions in this file). The export writes open-pins/Package.resolved (the stub layout's
+# pins, which check_export.py holds equal to these for every package they share) in this file's place.
+keep Parallax.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved
+keep open-pins/**
+export Config/**
+export Packages/**
+
+# Tests
+export ParallaxCoreTests/**
+export ParallaxTestSupport/**
+export ParallaxTests/**
+export ParallaxiPadTests/**
+export ParallaxTVOSTests/**
+export ParallaxTVOSUITests/**
+
+# Tools and the open-source stub
+export scripts/bootstrap.sh
+export scripts/test_bootstrap.sh
+export scripts/test_nested_stub.sh
+export scripts/gen_open_source_notices.py
+export scripts/make_placeholder_art.py
+export scripts/licenses/**
+export scripts/export/**
+export scripts/stub-ParallaxMissions/**
+# The merge check and its tests stay private (SSS-337, 2026-11-24): they need the real ParallaxMissions to run.
+keep scripts/merge_check.sh
+keep scripts/test_merge_check.sh
+
+# Design sources: the ship outlines (CC BY 4.0) and the scripts that draw them, and the sounds' generator.
+export design/sounds/**
+export design/ships/*.png
+export design/ships/*.py
+export design/ships/*.sh
+export design/ships/README.md
+export design/ships/LICENSE.md
+export design/ships/ContactSheet/**
+export design/ships/reference/**
+export design/ships/trace/**
+# Design notes about the paid app and how the studio made it stay private (SSS-337, 2026-11-24): the Gemini
+# prompts behind the ship pictures, the cockpit-look direction and the quick-menu design note.
+keep design/ships/prompts.md
+keep design/design-direction.md
+keep design/controller-radial-menu.md
+
+# Docs. Each doc is listed, so a new one needs a decision here.
+export docs/ARCHITECTURE.md
+export docs/SWIFTLINT_SETUP.md
+export docs/server-reasons.md
+# The single-player seam's ADR (the paid unlock's reasoning) and an old Apple TV controller plan stay private.
+keep docs/tvos-controller-mapping-plan.md
+keep docs/adr/**
+# Old working notes from the 2026 refactor (stale, and not fair to the code they reviewed) stay private (SSS-337).
+keep docs/BRANCH_COMPARISON.md
+keep docs/IMPLEMENTATION_PLAN.md
+keep docs/MERGE_COMPLETE_B.md
+keep docs/MERGE_PROGRESS_B.md
+keep docs/PHASE1_COMPLETE.md
+keep docs/PHASE5_SUMMARY.md
+keep docs/REFACTOR_SUMMARY.md
+keep docs/TEST_TARGET_SETUP.md
+keep docs/UNIT_TEST_PLAN.md
+# The studio's tracking plan for the paid unlock stays private (SSS-337); the events themselves are in
+# Shared/Analytics/Analytics.swift.
+keep docs/unlock-funnel.md
+export README.md
+export NOTICE.md
+export TRADEMARKS.md
+export CONTRIBUTING.md
+export .github/**
+export SUPPORT
+export LICENSE
+# The studio's working guide (its workflow, private repos, merge rules) stays private (SSS-404); README.md and
+# CONTRIBUTING.md are the public guides.
+keep CLAUDE.md
+export .gitignore
+export .swiftlint.yml
+
+# Exceptions, in the hashed form (the manifest is exported, so it names neither the term nor the line; the
+# check prints the line to add). Some badge names, and so their Game Center achievement ID suffixes, share
+# words with closed terms. Badge names are part of the open seam (MissionBadge), and renaming them would change
+# the studio's achievements; the badge art is private.
+allow Packages/SinglePlayerAPI/Sources/SinglePlayerAPI/MissionBadge.swift :: sha256:f88b98f16fba5a59
+allow Packages/SinglePlayerAPI/Sources/SinglePlayerAPI/MissionBadge.swift :: sha256:469bc21e82aec0e7
+allow Packages/SinglePlayerAPI/Sources/SinglePlayerAPI/MissionBadge.swift :: sha256:f75047c3705b1153
+allow Packages/SinglePlayerAPI/Sources/SinglePlayerAPI/MissionBadge.swift :: sha256:3d97ea16c9a2ca0a
+allow Packages/SinglePlayerAPI/Tests/SinglePlayerAPITests/SinglePlayerAPITests.swift :: sha256:cb39b81a1429bce1
+allow Packages/SinglePlayerAPI/Tests/SinglePlayerAPITests/SinglePlayerAPITests.swift :: sha256:297824cdf40f4b71
+allow ParallaxCoreTests/Config/StudioConfigTests.swift :: sha256:167eb1fa9024e87d
+allow ParallaxCoreTests/Training/MissionBadgeRuleTests.swift :: sha256:2295549d50bb21c0
+allow Shared/Training/MissionBadge.swift :: sha256:56cb9d399c170cf1
+allow Shared/Training/MissionBadge.swift :: sha256:fea372dc00dfc720
+allow Shared/Training/MissionCatalog.swift :: sha256:1a6538d54d83d0e2
+allow Shared/Views/PlayMenuView.swift :: sha256:2769d8c5b8dd5480
+# Ordinary words that match closed terms, in the Ships page and in the ship-art prompts as they were sent to Gemini.
+allow Shared/Views/Brand/ShipClassCard.swift :: sha256:595c80839e9fba48

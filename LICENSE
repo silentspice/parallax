@@ -1,0 +1,49 @@
+MIT License
+
+Copyright (c) 2020 Darrell Root
+Copyright (c) 2026 Silent Spice LLC
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+--------------------------------------------------------------------------------
+
+What this licence does not cover
+
+Parallax grew from Darrell Root's Swift Netrek client
+(https://github.com/darrellroot/Netrek-SwiftUI), also under the MIT License.
+The files that began there keep their "Created by Darrell Root" headers.
+
+Some files in this repository are under other terms. NOTICE.md lists them all.
+
+Ship art and brand
+
+The ship outlines are CC BY 4.0 from the public release of Parallax 1.0. The ship art files (ShipArtPaths.swift, ShipSilhouettes.swift, ParallaxShipShapes.swift and the files in design/ships) are not covered by the main licence in this repository; the CC BY 4.0 licence covers them instead. This licence does not cover the Parallax name, icon or wordmark, and does not grant any right to use them to suggest endorsement. See design/ships/LICENSE.md and TRADEMARKS.md.
+
+Classic ship art
+
+The pictures in Shared/ClassicShips.xcassets are the work of other artists and
+are not covered by the MIT License: the MacTrek ship icons by Judith Lukassen,
+under the Artistic License, and the Gytha ship icons by Pascal Gagnon, under
+Creative Commons Attribution 2.0 France. See Shared/ClassicShips-LICENSE.md.
+
+Sounds
+
+The sound files in Shared/Sounds are not covered by the MIT License: seven are
+from freesound.org under their authors' licences, and Parallax's own five are
+under CC BY 4.0. Each file's terms are in Shared/Sounds/LICENSE.md.

@@ -1,0 +1,14 @@
+{
+  "pins" : [
+    {
+      "identity" : "netrekprotocol",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/silentspice/NetrekProtocol.git",
+      "state" : {
+        "revision" : "ed0b4fbe30a8bd5ab22315f4da80f8366908b65b",
+        "version" : "0.4.2"
+      }
+    }
+  ],
+  "version" : 2
+}
